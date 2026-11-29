@@ -34,6 +34,7 @@ const CarteFilm = ({ f }: { f: FilmActu }) => (
     <h3 className="mt-2 text-sm font-semibold leading-tight text-foreground">{f.titre}</h3>
     <p className="text-[11px] text-accent font-medium">{f.sortie}</p>
     {f.entrees && <p className="text-[11px] font-semibold text-orange-600">{f.entrees}</p>}
+    {f.note && <p className="mt-1 inline-block rounded-md bg-orange-100 px-1.5 py-0.5 text-[11px] font-semibold leading-snug text-orange-700">{f.note}</p>}
     <Equipe realisateur={f.realisateur} premierAssistant={f.premierAssistant} responsables={f.responsables} coachs={f.coachs} />
   </article>
 );

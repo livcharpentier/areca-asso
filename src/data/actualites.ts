@@ -10,6 +10,7 @@ export type FilmActu = {
   premierAssistant?: string;
   sortie: string; // ce qui s'affiche : « 18 novembre 2026 », « Canal+ · dès le 2 novembre 2026 »…
   entrees?: string; // ex. « 1,2 M d'entrées »
+  note?: string; // mise en avant en orange (ressortie, prix…)
   responsables: Personne[];
   coachs?: Personne[];
 };
@@ -28,7 +29,7 @@ export const filmsRecents: FilmActu[] = [
   { titre: "Karma", affiche: "/affiches/liv/karma.jpg", realisateur: "Guillaume Canet", premierAssistant: "Juliette Crété", sortie: "Au cinéma le 21 octobre 2026", responsables: [LIV, CHRISTOPHE], coachs: [{ nom: "Amour Rawyler" }] },
   { titre: "Le Triangle d'or", affiche: "/affiches/le-triangle-d-or.jpg", realisateur: "Hélène Rosselet-Ruiz", sortie: "Au cinéma le 29 juillet 2026", responsables: [ELEONORE] },
   { titre: "Histoires parallèles", affiche: "/affiches/liv/histoire-parallele.jpg", realisateur: "Asghar Farhadi", premierAssistant: "Joseph Rapp", sortie: "Au cinéma le 14 mai 2026", responsables: [LIV], coachs: [{ nom: "Delphine Labey" }] },
-  { titre: "L'Abandon", affiche: "/affiches/liv/abandon.jpg", realisateur: "Vincent Garenq", premierAssistant: "Thierry Verrier", sortie: "Au cinéma le 13 mai 2026", responsables: [LIV] },
+  { titre: "L'Abandon", affiche: "/affiches/liv/abandon.jpg", realisateur: "Vincent Garenq", premierAssistant: "Thierry Verrier", sortie: "Au cinéma le 13 mai 2026", note: "Ressorti en salles le 23 septembre 2026, avec un programme pour les scolaires", responsables: [LIV] },
   { titre: "La Guerre des prix", affiche: "/affiches/la-guerre-des-prix.jpg", realisateur: "Anthony Dechaux", sortie: "Au cinéma le 18 mars 2026", responsables: [ELEONORE] },
   { titre: "Chasse gardée 2", affiche: "/affiches/chasse-gardee-2.jpg", realisateur: "Antonin Fourlon et Frédéric Forestier", sortie: "Au cinéma le 10 décembre 2025", responsables: [ELEONORE] },
 ];
