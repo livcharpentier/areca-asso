@@ -35,8 +35,9 @@ export const filmsRecents: FilmActu[] = [
 
 export type Breve = { titre: string; detail: string; date: string; lien?: string; photo?: string };
 
-export const enTournage: { titre: string; realisateur: string; premierAssistant?: string; periode: string; responsables: Personne[]; coachs?: Personne[] }[] = [
-  // Ajouter ici les tournages en cours (la case s'affiche dès qu'il y en a un)
+export const enTournage: { titre: string; realisateur: string; premierAssistant?: string; production?: string; periode: string; responsables: Personne[]; coachs?: Personne[] }[] = [
+  // Tournages en cours
+  { titre: "RUSH", realisateur: "Laure De Butler", production: "HBO et Studio 14 Films – First Love", periode: "Série · en tournage jusqu'au 15 décembre 2026", responsables: [LIV] },
 ];
 
 export const auCinema = ["Camembert", "Quelques mots d'amour", "Sanguine", "Karma"];

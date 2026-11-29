@@ -125,6 +125,7 @@ const Actualites = () => (
             <div key={t.titre}>
               <p className="text-sm font-semibold leading-tight">{t.titre}</p>
               <p className="text-[11px] text-accent font-medium">{t.periode}</p>
+              {t.production && <p className="text-[11px] text-muted-foreground">Prod. {t.production}</p>}
               <Equipe realisateur={t.realisateur} premierAssistant={t.premierAssistant} responsables={t.responsables} coachs={t.coachs} />
             </div>
           ))}
