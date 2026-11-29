@@ -23,13 +23,13 @@ export const filmsRecents: FilmActu[] = [
   { titre: "Camembert", affiche: "/affiches/camembert.jpg", realisateur: "Matthieu Rumani et Nicolas Slomka", premierAssistant: "Lucie Wagner", sortie: "Au cinéma le 18 novembre 2026", responsables: [ELEONORE] },
   { titre: "Singapura", affiche: "/affiches/cdenis/singapura.jpg", realisateur: "Danielle Arbid et Lucie Borleteau", sortie: "Canal+ · dès le 2 novembre 2026", responsables: [CHRISTOPHE] },
   { titre: "Les Disparus des Argonnes", affiche: "/affiches/liv/les-disparus-des-argonnes.jpg", realisateur: "Safy Nebbou", premierAssistant: "Marie Doller", sortie: "france.tv · France 2 en novembre 2026", responsables: [LIV] },
-  { titre: "Quelques mots d'amour", affiche: "/affiches/quelques-mots-d-amour.jpg", realisateur: "Rudi Rosenberg", sortie: "Au cinéma le 28 octobre 2026", responsables: [ELEONORE], coachs: [ELEONORE] },
+  { titre: "Quelques mots d'amour", affiche: "/affiches/quelques-mots-d-amour.jpg", realisateur: "Rudi Rosenberg", sortie: "Au cinéma le 28 octobre 2026", responsables: [ELEONORE] },
   { titre: "Sanguine", affiche: "/affiches/sanguine.jpg", realisateur: "Marion Le Corroller", premierAssistant: "Élodie Morales", sortie: "Au cinéma le 28 octobre 2026", responsables: [ELEONORE] },
-  { titre: "Karma", affiche: "/affiches/liv/karma.jpg", realisateur: "Guillaume Canet", premierAssistant: "Juliette Crété", sortie: "Au cinéma le 21 octobre 2026", responsables: [LIV, CHRISTOPHE] },
+  { titre: "Karma", affiche: "/affiches/liv/karma.jpg", realisateur: "Guillaume Canet", premierAssistant: "Juliette Crété", sortie: "Au cinéma le 21 octobre 2026", responsables: [LIV, CHRISTOPHE], coachs: [{ nom: "Amour Rawyler" }] },
   { titre: "Le Triangle d'or", affiche: "/affiches/le-triangle-d-or.jpg", realisateur: "Hélène Rosselet-Ruiz", sortie: "Au cinéma le 29 juillet 2026", responsables: [ELEONORE] },
-  { titre: "Histoires parallèles", affiche: "/affiches/liv/histoire-parallele.jpg", realisateur: "Asghar Farhadi", premierAssistant: "Joseph Rapp", sortie: "Au cinéma le 14 mai 2026", responsables: [LIV] },
+  { titre: "Histoires parallèles", affiche: "/affiches/liv/histoire-parallele.jpg", realisateur: "Asghar Farhadi", premierAssistant: "Joseph Rapp", sortie: "Au cinéma le 14 mai 2026", responsables: [LIV], coachs: [{ nom: "Delphine Labey" }] },
   { titre: "L'Abandon", affiche: "/affiches/liv/abandon.jpg", realisateur: "Vincent Garenq", premierAssistant: "Thierry Verrier", sortie: "Au cinéma le 13 mai 2026", responsables: [LIV] },
-  { titre: "La Guerre des prix", affiche: "/affiches/la-guerre-des-prix.jpg", realisateur: "Anthony Dechaux", sortie: "Au cinéma le 18 mars 2026", responsables: [ELEONORE], coachs: [ELEONORE] },
+  { titre: "La Guerre des prix", affiche: "/affiches/la-guerre-des-prix.jpg", realisateur: "Anthony Dechaux", sortie: "Au cinéma le 18 mars 2026", responsables: [ELEONORE] },
   { titre: "Chasse gardée 2", affiche: "/affiches/chasse-gardee-2.jpg", realisateur: "Antonin Fourlon et Frédéric Forestier", sortie: "Au cinéma le 10 décembre 2025", responsables: [ELEONORE] },
 ];
 
