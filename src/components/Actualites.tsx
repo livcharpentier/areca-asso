@@ -116,8 +116,8 @@ const Actualites = () => (
 
       <Bandeau />
 
-      <div className="grid gap-5 md:grid-cols-3 mt-10">
-        <Case titre="En tournage" couleur="bg-[#16213f] text-white">
+      <div className={`grid gap-5 mt-10 ${enTournage.length ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        {enTournage.length > 0 && <Case titre="En tournage" couleur="bg-[#16213f] text-white">
           {enTournage.map((t) => (
             <div key={t.titre}>
               <p className="text-sm font-semibold leading-tight">{t.titre}</p>
@@ -125,7 +125,7 @@ const Actualites = () => (
               <Equipe realisateur={t.realisateur} premierAssistant={t.premierAssistant} responsables={t.responsables} coachs={t.coachs} />
             </div>
           ))}
-        </Case>
+        </Case>}
         <Case titre="Au cinéma" couleur="bg-accent text-white">
           {auCinema.map((t) => <LigneFilm key={t} titre={t} />)}
         </Case>

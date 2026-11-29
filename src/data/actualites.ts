@@ -36,7 +36,7 @@ export const filmsRecents: FilmActu[] = [
 export type Breve = { titre: string; detail: string; date: string; lien?: string; photo?: string };
 
 export const enTournage: { titre: string; realisateur: string; premierAssistant?: string; periode: string; responsables: Personne[]; coachs?: Personne[] }[] = [
-  { titre: "Les Enfants de la Résistance : L'Escalade", realisateur: "Christophe Barratier", premierAssistant: "Joseph Rapp", periode: "Tournage 2026 · sortie le 20 octobre 2027", responsables: [LIV] },
+  // Ajouter ici les tournages en cours (la case s'affiche dès qu'il y en a un)
 ];
 
 export const auCinema = ["Camembert", "Quelques mots d'amour", "Sanguine", "Karma"];
