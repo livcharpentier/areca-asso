@@ -45,6 +45,7 @@ export const auCinema = ["Camembert", "Quelques mots d'amour", "Sanguine", "Karm
 export const aLaTele = ["Singapura", "Les Disparus des Argonnes"];
 
 export const vieArenca: Breve[] = [
+  { titre: "Le règlement intérieur a été mis à jour", detail: "Nouvelles cotisations et Bureau de quatre postes.", date: "29 novembre 2026", lien: "/metier?onglet=reglement" },
   { titre: "Bienvenue à Marine Longuet", detail: "Responsable enfants, assistante réalisation et casting, elle rejoint l'association.", date: "Novembre 2026", lien: "/member/marine-longuet", photo: "/marine-longuet.jpg" },
   { titre: "La charte a été mise à jour", detail: "Nouveau préambule : ce que l'ARENCA souhaite promouvoir sur les tournages.", date: "19 novembre 2026", lien: "/metier?onglet=charte" },
   { titre: "Nouveau partenaire", detail: "Les précepteur·rices de l'École au cinéma rejoignent nos partenaires.", date: "Novembre 2026", lien: "/members" },

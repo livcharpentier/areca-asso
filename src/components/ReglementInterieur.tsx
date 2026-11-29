@@ -52,7 +52,7 @@ const ReglementInterieur = () => (
 
     <Titre>2. Le fonctionnement</Titre>
     <Sous>Le Bureau</Sous>
-    <p>L'association est actuellement gérée par un Bureau de trois postes : un·e président·e, un·e secrétaire et un·e trésorier·ère.</p>
+    <p>L'association est actuellement gérée par un Bureau de quatre postes : un·e président·e, un·e secrétaire, un·e secrétaire adjoint·e et un·e trésorier·ère.</p>
     <Sous>Les finances</Sous>
     <p>
       L'association fonctionne grâce aux cotisations de ses membres. Le montant des cotisations et la tenue des comptes sont discutés chaque

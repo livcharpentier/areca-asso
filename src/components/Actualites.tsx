@@ -141,7 +141,7 @@ const Actualites = () => (
 
       <div className="mt-10">
         <h2 className="text-xl md:text-2xl font-bold text-[#16213f] mb-4">La vie de l&apos;ARENCA</h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {vieArenca.map((b) => {
             const contenu = (
               <div className="flex gap-3 items-start h-full rounded-2xl bg-card p-4 shadow-sm ring-1 ring-black/5 hover:ring-accent/40 transition">

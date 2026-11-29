@@ -179,6 +179,8 @@ const articles = [
 ];
 
 // Date de la dernière modification de la charte (affichée sur le site et dans le PDF) ; la liste des changements reste pour mémoire, elle n'est pas affichée
+const MAJ_REGLEMENT = "29 novembre 2026";
+
 const MAJ_CHARTE = [
   {
     date: "19 novembre 2026",
@@ -311,6 +313,11 @@ const MetierPage = () => {
               <CharteContent />
             </TabsContent>
             <TabsContent value="reglement">
+              <div className="mb-6 text-left max-w-4xl mx-auto rounded-lg border border-[#16213f]/15 bg-white/70 px-4 py-3 text-sm">
+                <p className="text-muted-foreground">
+                  Dernière mise à jour du règlement intérieur : <span className="font-semibold text-[#16213f]">{MAJ_REGLEMENT}</span>
+                </p>
+              </div>
               <ReglementInterieur />
             </TabsContent>
           </Tabs>
