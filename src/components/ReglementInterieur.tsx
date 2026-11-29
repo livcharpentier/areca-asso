@@ -47,7 +47,7 @@ const ReglementInterieur = () => (
       Le Bureau examine les candidatures et organise une rencontre avec chaque candidat·e, en présentiel ou en visio. La décision d'admission
       est prise collectivement par le Bureau. Cette étape est importante : elle permet aux personnes d'adhérer aux valeurs de cette association.
     </p>
-    <p className="mt-3">Le montant de la cotisation est fixé à <strong>20 euros</strong> pour l'année en cours.</p>
+    <p className="mt-3">Le montant de la cotisation pour l'année en cours est fixé à <strong>20 euros</strong> pour les responsables enfants et à <strong>10 euros</strong> pour les animateur·rices.</p>
     <p className="mt-3">L'ARENCA peut reconsidérer l'adhésion d'un·e membre dont le comportement serait contraire à la charte.</p>
 
     <Titre>2. Le fonctionnement</Titre>
