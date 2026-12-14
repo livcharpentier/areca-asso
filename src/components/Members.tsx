@@ -46,64 +46,42 @@ const Members = () => {
             </Button>
           </div>
 
-          {/* Trombinoscope */}
-          <div className="mb-12">
-            <h3 className="text-xl font-semibold text-foreground mb-6 uppercase tracking-wide">Trombinoscope</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {membresExemples.map((membre, index) => (
-                <div key={index} className="flex flex-col items-center text-center group cursor-pointer" onClick={() => navigate(`/member/${membre.slug}`)}>
-                  <Avatar className="w-20 h-28 mb-3 !rounded-lg overflow-hidden ring-2 ring-accent/30 group-hover:ring-accent transition-all duration-300">
-                    <AvatarImage src={membre.photo || undefined} alt={membre.name} className="!aspect-[3/4] object-cover" />
-                    <AvatarFallback className="!rounded-lg bg-accent/20 text-accent text-lg font-bold h-full w-full">
-                      {membre.name.split(' ').map(n => n[0]).join('')}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="text-sm font-semibold text-foreground">{membre.name}</span>
-                  <span className="text-xs text-accent mb-1">{membre.role}</span>
-                  {membre.actualite && (
-                    <span className="flex items-center justify-center gap-1 text-xs font-semibold text-orange-600 mb-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse inline-block"></span>
-                      {membre.actualite}
-                    </span>
-                  )}
-                  <p className="text-xs text-muted-foreground leading-relaxed">{membre.bio}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Catégories */}
-          <h3 className="text-xl font-semibold text-foreground mb-6 uppercase tracking-wide">Par catégorie</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categories.map((category, index) => {
-              const colors = [
-                { bg: 'bg-blue-vibrantLight', text: 'text-accent', icon: 'text-accent' },
-                { bg: 'bg-green-light', text: 'text-primary', icon: 'text-primary' },
-                { bg: 'bg-blue-light', text: 'text-blue-sky', icon: 'text-blue-sky' },
-                { bg: 'bg-gold-light', text: 'text-gold', icon: 'text-gold' },
-                { bg: 'bg-blue-vibrantLight', text: 'text-accent', icon: 'text-accent' },
-                { bg: 'bg-green-light', text: 'text-primary', icon: 'text-primary' }
-              ];
-              const color = colors[index];
-              
+          {/* Catégories mises en avant : un clic ouvre la liste des personnes */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+            {categories.map((category) => {
+              const membresCat = membresExemples.filter((m) => category.slug === "responsables-enfants" ? m.role === "Responsable enfants" : m.role !== "Responsable enfants");
               return (
-                <Card 
-                  key={index} 
-                  className="border-border bg-card hover:border-accent/50 transition-all duration-300 hover:scale-105 cursor-pointer group"
+                <button
+                  key={category.slug}
+                  type="button"
                   onClick={() => navigate(`/members/${category.slug}`)}
+                  className="group text-left rounded-2xl border-2 border-accent/30 bg-card hover:border-accent hover:shadow-xl transition-all duration-300 p-6 md:p-8 min-h-[230px] flex flex-col justify-between gap-6"
                 >
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-xl text-primary font-semibold tracking-wide leading-relaxed flex items-center justify-between">
-                      <span>{category.title}</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-primary tracking-wide leading-tight">{category.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-2">{category.description}</p>
+                  </div>
+                  <div>
+                    {membresCat.length > 0 && (
+                      <div className="flex -space-x-2 mb-4">
+                        {membresCat.slice(0, 6).map((m) => (
+                          <Avatar key={m.id} className="w-14 h-14 ring-2 ring-background">
+                            <AvatarImage src={m.photo || undefined} alt={m.name} className="object-cover" />
+                            <AvatarFallback className="bg-accent/20 text-accent text-sm font-bold">{m.name.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
+                          </Avatar>
+                        ))}
+                      </div>
+                    )}
                     <div className="flex items-center justify-between">
-                      <p className="text-sm text-foreground">{category.description}</p>
-                      <ChevronRight className="w-5 h-5 text-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="text-sm font-semibold text-accent">
+                        {membresCat.length ? `${membresCat.length} membre${membresCat.length > 1 ? "s" : ""}` : "Bientôt"}
+                      </span>
+                      <span className="inline-flex items-center text-sm font-semibold text-accent group-hover:translate-x-1 transition-transform">
+                        Voir les membres <ChevronRight className="w-5 h-5" />
+                      </span>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </button>
               );
             })}
           </div>
