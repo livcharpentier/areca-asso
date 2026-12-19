@@ -24,7 +24,6 @@ export const filmsRecents: FilmActu[] = [
   { titre: "Camembert", affiche: "/affiches/camembert.jpg", realisateur: "Matthieu Rumani et Nicolas Slomka", premierAssistant: "Lucie Wagner", sortie: "Au cinéma le 18 novembre 2026", responsables: [ELEONORE] },
   { titre: "Singapura", affiche: "/affiches/cdenis/singapura.jpg", realisateur: "Danielle Arbid et Lucie Borleteau", sortie: "Canal+ · dès le 2 novembre 2026", responsables: [CHRISTOPHE] },
   { titre: "Les Disparus des Argonnes", affiche: "/affiches/liv/les-disparus-des-argonnes.jpg", realisateur: "Safy Nebbou", premierAssistant: "Marie Doller", sortie: "france.tv · France 2 en novembre 2026", responsables: [LIV] },
-  { titre: "Quelques mots d'amour", affiche: "/affiches/quelques-mots-d-amour.jpg", realisateur: "Rudi Rosenberg", sortie: "Au cinéma le 28 octobre 2026", responsables: [ELEONORE] },
   { titre: "Sanguine", affiche: "/affiches/sanguine.jpg", realisateur: "Marion Le Corroller", premierAssistant: "Élodie Morales", sortie: "Au cinéma le 28 octobre 2026", responsables: [ELEONORE] },
   { titre: "Karma", affiche: "/affiches/liv/karma.jpg", realisateur: "Guillaume Canet", premierAssistant: "Juliette Crété", sortie: "Au cinéma le 21 octobre 2026", responsables: [LIV, CHRISTOPHE], coachs: [{ nom: "Amour Rawyler" }] },
   { titre: "Le Triangle d'or", affiche: "/affiches/le-triangle-d-or.jpg", realisateur: "Hélène Rosselet-Ruiz", sortie: "Au cinéma le 29 juillet 2026", responsables: [ELEONORE] },
@@ -41,7 +40,7 @@ export const enTournage: { titre: string; realisateur: string; premierAssistant?
   { titre: "RUSH", realisateur: "Laure De Butler", production: "HBO et Studio 14 Films – First Love", periode: "Série · tournage jusqu'au 15 décembre 2026 · Paris, Île-de-France", responsables: [LIV] },
 ];
 
-export const auCinema = ["Camembert", "Quelques mots d'amour", "Sanguine", "Karma"];
+export const auCinema = ["Camembert", "Sanguine", "Karma"];
 export const aLaTele = ["Singapura", "Les Disparus des Argonnes"];
 
 export const vieArenca: Breve[] = [
