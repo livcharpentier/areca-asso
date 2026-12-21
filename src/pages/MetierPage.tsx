@@ -41,7 +41,7 @@ const articles = [
       {
         subtitle: "Protection physique et psychologique",
         items: [
-          "Veiller à la sécurité physique de l’enfant sur le plateau et lors des déplacements.",
+          "Veiller à la sécurité physique et morale de l’enfant sur le plateau et lors des déplacements.",
           "Être attentif·ve aux signes de fatigue, de stress ou de mal-être.",
         ]
       },
