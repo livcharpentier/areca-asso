@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Lock } from "lucide-react";
+import { Lock, Euro } from "lucide-react";
 
 const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; onDeconnexion?: () => void }) => {
   const { user } = useAuth();
@@ -56,7 +56,7 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
             {/* SECTION RESPONSABLES ENFANTS */}
             <TabsContent value="responsables">
               <Tabs defaultValue="reglementations" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 mb-6 h-auto">
+                <TabsList className="grid w-full grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 mb-6 h-auto">
                   <TabsTrigger value="reglementations">
                     <span>Réglementations</span>
                   </TabsTrigger>
@@ -78,6 +78,10 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
                   <TabsTrigger value="contacts">
                     <span>Contacts utiles</span>
                   </TabsTrigger>
+                  <TabsTrigger value="salaires" className="gap-1.5">
+                    <Euro className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Salaires minima</span>
+                  </TabsTrigger>
                 </TabsList>
 
             <TabsContent value="climat">
@@ -90,6 +94,10 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
 
             <TabsContent value="contacts">
               <ContactsUtilesContent />
+            </TabsContent>
+
+            <TabsContent value="salaires">
+              <SalairesContent grilles={SALAIRES_RESPONSABLE} />
             </TabsContent>
 
             <TabsContent value="compte-rendu">
@@ -341,6 +349,111 @@ const FamillesEmploiContent = () => {
 
 /* Contacts utiles */
 /* Contenu Conditions climatiques */
+// ── Salaires minima conventionnels (montants bruts) ──
+type GrilleSalaire = {
+  titre: string; convention: string; fonction: string; date: string; note?: string;
+  colonnes: string[]; lignes: { libelle: string; valeurs: string[] }[];
+};
+const SALAIRES_RESPONSABLE: GrilleSalaire[] = [
+  {
+    titre: "Cinéma", convention: "Convention collective de la production cinématographique (IDCC 3097)", fonction: "Responsable des enfants cinéma (non-cadre)",
+    date: "Grille applicable au 1er juillet 2026 — montants de l'accord du 1er mars 2024, sans revalorisation en 2026",
+    colonnes: ["", "Montant brut"],
+    lignes: [
+      { libelle: "Semaine (39 h)", valeurs: ["1 070,37 € (26,76 € de l'heure)"] },
+      { libelle: "Journée cinéma (7 h)", valeurs: ["234,14 €"] },
+      { libelle: "Journée film publicitaire (8 h)", valeurs: ["321,11 €"] },
+    ],
+    note: "La fonction ne relève pas de la grille « tournage avec équivalences » : pendant le tournage, c'est la grille 39 h qui s'applique, heures supplémentaires majorées en plus.",
+  },
+  {
+    titre: "Audiovisuel — Fiction (téléfilms, séries)", convention: "Convention collective de la production audiovisuelle (IDCC 2642)", fonction: "Responsable des enfants (CDD d'usage)",
+    date: "Grille applicable au 1er juin 2026",
+    colonnes: ["", "35 h", "39 h"],
+    lignes: [
+      { libelle: "Semaine", valeurs: ["762,49 €", "871,42 €"] },
+      { libelle: "Jour (7 h / 8 h)", valeurs: ["169,44 €", "193,65 €"] },
+    ],
+  },
+  {
+    titre: "Audiovisuel — Flux (jeux, divertissement, émissions de plateau)", convention: "Convention collective de la production audiovisuelle (IDCC 2642)", fonction: "Responsable des enfants (CDD d'usage)",
+    date: "Grille applicable au 1er juin 2026",
+    colonnes: ["", "35 h", "39 h"],
+    lignes: [
+      { libelle: "Semaine", valeurs: ["742,51 €", "848,58 €"] },
+      { libelle: "Jour (7 h / 8 h)", valeurs: ["165,00 €", "188,57 €"] },
+    ],
+  },
+];
+const SALAIRES_ANIMATEUR: GrilleSalaire[] = [
+  {
+    titre: "Cinéma", convention: "Convention collective de la production cinématographique (IDCC 3097)", fonction: "Référence : Auxiliaire de régie cinéma",
+    date: "Grille applicable au 1er juillet 2026 — montants de l'accord du 1er mars 2024, sans revalorisation en 2026",
+    colonnes: ["", "Montant brut"],
+    lignes: [
+      { libelle: "Semaine (39 h)", valeurs: ["534,74 €"] },
+      { libelle: "Journée cinéma (7 h)", valeurs: ["116,97 €"] },
+      { libelle: "Journée film publicitaire (8 h)", valeurs: ["160,42 €"] },
+    ],
+  },
+  {
+    titre: "Audiovisuel — Fiction (téléfilms, séries)", convention: "Convention collective de la production audiovisuelle (IDCC 2642)", fonction: "Référence : Assistant régisseur adjoint (CDD d'usage)",
+    date: "Grille applicable au 1er juin 2026",
+    colonnes: ["", "35 h", "39 h"],
+    lignes: [
+      { libelle: "Semaine", valeurs: ["473,48 €", "541,12 €"] },
+      { libelle: "Jour (7 h / 8 h)", valeurs: ["105,22 €", "120,25 €"] },
+    ],
+  },
+  {
+    titre: "Audiovisuel — Flux (jeux, divertissement, émissions de plateau)", convention: "Convention collective de la production audiovisuelle (IDCC 2642)", fonction: "Référence : Assistant régisseur adjoint (CDD d'usage)",
+    date: "Grille applicable au 1er juin 2026",
+    colonnes: ["", "35 h", "39 h"],
+    lignes: [
+      { libelle: "Semaine", valeurs: ["461,07 €", "526,94 €"] },
+      { libelle: "Jour (7 h / 8 h)", valeurs: ["102,46 €", "117,10 €"] },
+    ],
+  },
+];
+const SalairesContent = ({ grilles, intro }: { grilles: GrilleSalaire[]; intro?: string }) => (
+  <div className="space-y-6 max-w-4xl mx-auto">
+    <div className="rounded-lg border-2 border-[#16213f] bg-[#16213f]/5 p-4 text-sm text-foreground space-y-1">
+      <p className="font-bold text-base">Ce sont des minima</p>
+      <p>Montants <strong>bruts</strong> en dessous desquels la production ne peut pas descendre : le salaire se négocie au-dessus. Vérifiez toujours la date de la grille.</p>
+      {intro && <p className="pt-1">{intro}</p>}
+    </div>
+    {grilles.map((g, i) => (
+      <Card key={g.titre} className={"border-2 " + (i === 0 ? "border-[#ee7d2b]" : "border-[#16213f]/50")}>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2"><Euro className="h-5 w-5 text-[#ee7d2b] shrink-0" aria-hidden="true" />{g.titre}</CardTitle>
+          <p className="text-sm text-muted-foreground">{g.convention} · <strong>{g.fonction}</strong></p>
+          <p className="text-sm font-semibold text-[#ee7d2b]">{g.date}</p>
+        </CardHeader>
+        <CardContent className="text-sm text-foreground space-y-2">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#16213f] text-white">
+                  {g.colonnes.map((c, j) => <th key={j} className={"p-2 font-semibold " + (j ? "text-right" : "text-left")}>{c}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {g.lignes.map((l, k) => (
+                  <tr key={l.libelle} className={k % 2 ? "bg-[#16213f]/5" : ""}>
+                    <td className="p-2 font-semibold">{l.libelle}</td>
+                    {l.valeurs.map((v, j) => <td key={j} className="p-2 text-right whitespace-nowrap">{v}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {g.note && <p className="text-xs text-muted-foreground">{g.note}</p>}
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+);
+
 const ClimatContent = () => (
   <div className="space-y-6 max-w-5xl mx-auto">
     <div className="rounded-lg border-2 border-[#16213f] bg-[#16213f]/5 p-4 text-sm text-foreground">
@@ -920,11 +1033,19 @@ const VHSSContent = () => (
 /* Section Animateurs */
 const AnimateursSection = () => (
   <Tabs defaultValue="idees-animation" className="w-full">
-    <TabsList className="grid w-full grid-cols-3 mb-6 h-auto">
+    <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 mb-6 h-auto">
       <TabsTrigger value="idees-animation" className="text-xs sm:text-sm whitespace-normal leading-tight py-1.5">Animations</TabsTrigger>
       <TabsTrigger value="jeux-rapides" className="text-xs sm:text-sm whitespace-normal leading-tight py-1.5">Jeux rapides sans matériel</TabsTrigger>
       <TabsTrigger value="jeux-societe" className="text-xs sm:text-sm whitespace-normal leading-tight py-1.5">Jeux de société</TabsTrigger>
+      <TabsTrigger value="salaires-anim" className="text-xs sm:text-sm whitespace-normal leading-tight py-1.5 gap-1"><Euro className="h-4 w-4 shrink-0" aria-hidden="true" />Salaires minima</TabsTrigger>
     </TabsList>
+
+    <TabsContent value="salaires-anim">
+      <SalairesContent
+        grilles={SALAIRES_ANIMATEUR}
+        intro="Il n'existe pas encore de fonction d'animateur·trice dans les conventions collectives. En attendant, la référence est le salaire minimum de l'auxiliaire de régie (cinéma) ou de l'assistant régisseur adjoint (audiovisuel)."
+      />
+    </TabsContent>
 
     <TabsContent value="idees-animation">
       <div className="space-y-4">
