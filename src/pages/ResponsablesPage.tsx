@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Lock, Euro } from "lucide-react";
+import { Lock } from "lucide-react";
 
 const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; onDeconnexion?: () => void }) => {
   const { user } = useAuth();
@@ -56,7 +56,7 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
             {/* SECTION RESPONSABLES ENFANTS */}
             <TabsContent value="responsables">
               <Tabs defaultValue="reglementations" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 mb-6 h-auto">
+                <TabsList className="grid w-full grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 mb-6 h-auto">
                   <TabsTrigger value="reglementations">
                     <span>Réglementations</span>
                   </TabsTrigger>
@@ -78,10 +78,6 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
                   <TabsTrigger value="contacts">
                     <span>Contacts utiles</span>
                   </TabsTrigger>
-                  <TabsTrigger value="salaires" className="gap-1.5">
-                    <Euro className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Salaires minima</span>
-                  </TabsTrigger>
                 </TabsList>
 
             <TabsContent value="climat">
@@ -94,10 +90,6 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
 
             <TabsContent value="contacts">
               <ContactsUtilesContent />
-            </TabsContent>
-
-            <TabsContent value="salaires">
-              <SalairesContent />
             </TabsContent>
 
             <TabsContent value="compte-rendu">
@@ -349,94 +341,6 @@ const FamillesEmploiContent = () => {
 
 /* Contacts utiles */
 /* Contenu Conditions climatiques */
-// Salaires minima conventionnels du ou de la responsable des enfants
-const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const GRILLES_PAV = [
-  { titre: "Fiction", semaine: [762.49, 871.42], jour: [169.44, 193.65], mois: [2897.47, 3311.38] },
-  { titre: "Flux (jeux, divertissement, plateaux)", semaine: [742.51, 848.58], jour: [165.0, 188.57], mois: [2821.54, 3224.61] },
-  { titre: "Hors fiction et flux (documentaire, captation…)", semaine: [735.16, 840.18], jour: [163.37, 186.71], mois: [2793.61, 3192.68] },
-];
-const SalairesContent = () => (
-  <div className="space-y-6 max-w-5xl mx-auto">
-    <div className="rounded-lg border-2 border-[#16213f] bg-[#16213f]/5 p-4 text-sm text-foreground">
-      <p className="font-bold text-base mb-1">Ce sont des minima</p>
-      <p>
-        Montants <strong>bruts</strong>, en dessous desquels la production ne peut pas descendre. Le salaire se négocie au-dessus,
-        selon l'expérience et le projet. Les grilles sont revalorisées régulièrement : vérifiez toujours la date indiquée.
-      </p>
-    </div>
-
-    <Card className="border-2 border-[#16213f]/50">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Euro className="h-5 w-5 text-[#ee7d2b]" aria-hidden="true" />Audiovisuel (télévision, plateformes)</CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Convention collective de la production audiovisuelle (IDCC 2642) · fonction <strong>« Responsable des enfants »</strong>, filière F (production), niveau IIIB
-        </p>
-        <p className="text-sm font-semibold text-[#ee7d2b]">
-          Grille des salaires minima applicables au 1er juin 2026
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-5 text-sm text-foreground">
-        <div>
-          <p className="font-semibold mb-2">CDD d'usage (intermittent·es) — minima bruts au 1er juillet 2025, toujours en vigueur au 1er juin 2026</p>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#16213f] text-white">
-                  <th className="text-left p-2 font-semibold" rowSpan={2}>Type de programme</th>
-                  <th className="p-2 font-semibold border-l border-white/20" colSpan={2}>Par semaine</th>
-                  <th className="p-2 font-semibold border-l border-white/20" colSpan={2}>Par jour</th>
-                  <th className="p-2 font-semibold border-l border-white/20" colSpan={2}>Par mois</th>
-                </tr>
-                <tr className="bg-[#16213f]/85 text-white text-xs">
-                  <th className="p-1.5 border-l border-white/20">35 h</th><th className="p-1.5">39 h</th>
-                  <th className="p-1.5 border-l border-white/20">7 h</th><th className="p-1.5">8 h</th>
-                  <th className="p-1.5 border-l border-white/20">35 h</th><th className="p-1.5">39 h</th>
-                </tr>
-              </thead>
-              <tbody>
-                {GRILLES_PAV.map((g, i) => (
-                  <tr key={g.titre} className={i % 2 ? "bg-[#16213f]/5" : ""}>
-                    <td className="p-2 font-semibold">{g.titre}</td>
-                    {[...g.semaine, ...g.jour, ...g.mois].map((v, j) => (
-                      <td key={j} className={"p-2 text-right whitespace-nowrap" + (j % 2 === 0 ? " border-l border-[#16213f]/15" : "")}>{eur(v)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-muted-foreground mt-2">Avenants n°17 du 18 janvier 2024 et n°19 du 8 juillet 2024, étendus.</p>
-        </div>
-        <div>
-          <p className="font-semibold mb-1">CDI et CDD de droit commun — minimum brut mensuel au 1er janvier 2025 (base 35 h)</p>
-          <p className="text-lg font-bold text-[#16213f]">{eur(2048.84)} <span className="text-sm font-normal text-muted-foreground">par mois</span></p>
-          <p className="text-xs text-muted-foreground">Avenant n°20 du 29 novembre 2024, étendu.</p>
-        </div>
-        <p className="text-xs text-muted-foreground border-t border-border pt-3">
-          Source : grille des salaires minima conventionnels de la production audiovisuelle applicables au 1er juin 2026
-          (revalorisation du SMIC au 1er juin 2026 : 12,31 € bruts de l'heure).
-        </p>
-      </CardContent>
-    </Card>
-
-    <Card className="border-2 border-[#ee7d2b]">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Euro className="h-5 w-5 text-[#ee7d2b]" aria-hidden="true" />Cinéma</CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Convention collective de la production cinématographique (IDCC 3097) · fonction <strong>« Responsable des enfants cinéma »</strong> (titre II, non-cadre)
-        </p>
-      </CardHeader>
-      <CardContent className="text-sm text-foreground">
-        <p>
-          Une nouvelle grille est en vigueur depuis le <strong>1er mai 2026</strong> (avenant du 26 septembre 2025, étendu par arrêté du 26 mars 2026).
-          Les montants seront ajoutés ici très prochainement.
-        </p>
-      </CardContent>
-    </Card>
-  </div>
-);
-
 const ClimatContent = () => (
   <div className="space-y-6 max-w-5xl mx-auto">
     <div className="rounded-lg border-2 border-[#16213f] bg-[#16213f]/5 p-4 text-sm text-foreground">
