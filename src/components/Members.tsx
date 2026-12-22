@@ -29,7 +29,7 @@ const Members = () => {
 
   const categories = [
     { title: "Responsables des enfants", description: "Encadrement et protection des mineurs sur les tournages", slug: "responsables-enfants" },
-    { title: "Animateur/trices", description: "Encadrants jeunesse", slug: "animateurs" },
+    { title: "Animateur/trices (assistant·es responsable enfants)", description: "Encadrants jeunesse", slug: "animateurs" },
   ];
 
   return (
@@ -58,7 +58,7 @@ const Members = () => {
                   className="group text-left rounded-2xl border-2 border-accent/30 bg-card hover:border-accent hover:shadow-xl transition-all duration-300 p-6 md:p-8 min-h-[230px] flex flex-col justify-between gap-6"
                 >
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-primary tracking-wide leading-tight">{category.title}</h3>
+                    <h3 className="text-2xl md:text-3xl font-bold text-primary tracking-wide leading-tight">{category.title.split(" (")[0]}{category.title.includes(" (") && <span className="block text-base md:text-lg font-semibold tracking-normal mt-1">({category.title.split(" (")[1]}</span>}</h3>
                     <p className="text-sm text-muted-foreground mt-2">{category.description}</p>
                   </div>
                   <div>

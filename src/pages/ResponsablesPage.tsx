@@ -44,12 +44,13 @@ const ResponsablesPage = ({ membre, onDeconnexion }: { membre?: string | null; o
       <section className="py-8 px-4">
         <div className="container mx-auto max-w-6xl">
           <Tabs defaultValue="responsables" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsList className="grid w-full grid-cols-2 mb-8 h-auto">
               <TabsTrigger value="responsables" className="text-sm sm:text-base font-semibold">
                 Responsables Enfants
               </TabsTrigger>
-              <TabsTrigger value="animateurs" className="text-sm sm:text-base font-semibold">
-                Animateur/trices
+              <TabsTrigger value="animateurs" className="text-sm sm:text-base font-semibold h-auto whitespace-normal leading-tight py-1.5 flex-col sm:flex-row sm:gap-1">
+                <span>Animateur/trices</span>
+                <span className="text-xs sm:text-sm font-normal">(assistant·es responsable enfants)</span>
               </TabsTrigger>
             </TabsList>
 
