@@ -101,7 +101,8 @@ export const memberData: { [key: string]: any } = {
       "Valérian": "/affiches/liv/valerian.jpg",
       "Les Mariées de l'isle Bourbon": "/affiches/liv/les-mariees-de-l-isle-bourbon.jpg",
       "Commissaire Valence": "/affiches/liv/commissaire-valence.jpg",
-      "Une preuve d'amour": "/affiches/liv/une-preuve-d-amour.jpg"
+      "Une preuve d'amour": "/affiches/liv/une-preuve-d-amour.jpg",
+      "Les grands frères": "/affiches/liv/les-grands-freres.jpg"
     },
     filmography: {
       "Responsable des enfants": "Robin (2026 — série TF1 · réal. Nicolas Guicheteau · 1re assistante Lucile Jacques · prod. Fédération Studio France, Égalité Studios), Les Disparus des Argonnes (2026 — série France TV · réal. Safy Nebbou · 1re assistante Marie Doller · prod. Studio 14 Films), Les Enfants de la Résistance : L'Escalade (2026 — réal. Christophe Barratier · 1er assistant Joseph Rapp · prod. Axel Films), L'Abandon (2025 — réal. Vincent Garenq · 1er assistant Thierry Verrier · prod. Outside Films, Les Films du Kiosque), Karma (2025 — réal. Guillaume Canet · 1re assistante Juliette Crété · prod. Iconoclast, Caneo Films), Histoires parallèles (2024 — réal. Asghar Farhadi · 1er assistant Joseph Rapp · prod. Memento Production), Les enfants de la résistance (2024 — réal. Christophe Barratier · 1er assistant Joseph Rapp · prod. Axel Films), Le trésor du Petit Nicolas (2020 — réal. Julien Rappeneau · 1er assistant Alain Braconnier · prod. Curiosa Films), Parents d'élèves (2019 — réal. Noémie Saglio · 1er assistant Tatum Drouilhat · prod. Rectangle Productions, TF1 Studio), Rémi sans famille (2017 — réal. Antoine Blossier · 1er assistant Brieuc Vanderswalm · prod. Jerico, TF1 Films Production), Le petit Spirou (2016 — réal. Nicolas Bary · 1re assistante Laure Prevost · prod. Les Films du Cap, Les Partenaires), Radin ! (2015 — réal. Fred Cavayé · 1er assistant James Canal · prod. Jerico)",
